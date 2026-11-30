@@ -1,0 +1,43 @@
+{
+  "name": "switchboard",
+  "productName": "Switchboard",
+  "version": "1.3.1",
+  "description": "One clean workspace for WhatsApp, Telegram, Discord, Instagram, Slack and more, with multiple accounts each.",
+  "main": "./out/main/index.js",
+  "author": "Octo Media Group",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "npm run build && playwright test",
+    "dist": "npm run typecheck && npm run build && electron-builder --mac",
+    "dist:universal": "npm run typecheck && npm run build && electron-builder --mac --universal",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "test:live": "npm run build && LIVE=1 playwright test tests/live.smoke.spec.ts",
+    "icon": "python3 scripts/make-icon.py",
+    "dist:win": "npm run typecheck && npm run build && electron-builder --win",
+    "dist:linux": "npm run typecheck && npm run build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.78.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "homepage": "https://multiaccount.space"
+}
