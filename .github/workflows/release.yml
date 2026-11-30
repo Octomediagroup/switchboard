@@ -18,7 +18,7 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            cmd: npm run dist
+            cmd: npm run dist:universal
           - os: windows-latest
             cmd: npm run dist:win
           - os: ubuntu-latest

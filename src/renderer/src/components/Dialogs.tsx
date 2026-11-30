@@ -227,7 +227,7 @@ export function ConfirmDialog({
     >
       <p>
         {kind === 'remove'
-          ? `This removes the ${def.name} account from Switchboard and deletes its saved session from this Mac. Your ${def.name} account itself is not affected.`
+          ? `This removes the ${def.name} account from Switchboard and deletes its saved session from this computer. Your ${def.name} account itself is not affected.`
           : `This clears the saved session for this ${def.name} account. You’ll see the ${def.name} sign-in page again and can sign in to the same or a different account.`}
       </p>
     </Modal>
@@ -309,7 +309,7 @@ export function SettingsDialog({
       <div className="settings-section">
         <h4>Privacy and data</h4>
         <p style={{ margin: '4px 0 8px', color: 'var(--text-2)' }}>
-          Everything stays on this Mac. Each account has its own isolated session folder; Switchboard stores only account names and these settings,
+          Everything stays on this computer. Each account has its own isolated session folder; Switchboard stores only account names and these settings,
           never passwords.
         </p>
         <div className="row">
@@ -479,7 +479,7 @@ export function LicenseDialog({ state, onClose }: { state: AppState; onClose: ()
           <span className="success-ring">
             <Check size={22} />
           </span>
-          <p>Your licence is active on this Mac. Every service and any number of accounts are unlocked.</p>
+          <p>Your licence is active on this computer. Every service and any number of accounts are unlocked.</p>
         </div>
       </Modal>
     )
@@ -500,7 +500,7 @@ export function LicenseDialog({ state, onClose }: { state: AppState; onClose: ()
             <Check size={14} /> Lifetime access, every 1.x update included
           </li>
           <li>
-            <Check size={14} /> Use it on up to 3 of your Macs
+            <Check size={14} /> Use it on up to 3 of your computers
           </li>
         </ul>
         <button className="btn primary wide" onClick={() => void api.openCheckout()} data-testid="buy-pro">
@@ -540,7 +540,7 @@ export function LicenseSection({ state, onLicense }: { state: AppState; onLicens
         <h4>Licence</h4>
         <div className="row">
           <div className="row-text">
-            <strong>Active on this Mac</strong>
+            <strong>Active on this computer</strong>
             <small>
               Key ending {l.keyHint}
               {l.email ? ` · ${l.email}` : ''}
@@ -553,9 +553,9 @@ export function LicenseSection({ state, onLicense }: { state: AppState; onLicens
               setRemoving(true)
               void api.removeLicense().finally(() => setRemoving(false))
             }}
-            title="Frees this Mac's activation so you can use the key on another Mac"
+            title="Frees this computer's activation so you can use the key on another one"
           >
-            {removing ? 'Removing…' : 'Remove from this Mac'}
+            {removing ? 'Removing…' : 'Remove from this computer'}
           </button>
         </div>
       </div>
@@ -566,7 +566,7 @@ export function LicenseSection({ state, onLicense }: { state: AppState; onLicens
       <h4>Licence</h4>
       <div className="row">
         <div className="row-text">
-          <strong>{l.required ? 'No licence on this Mac' : 'Not needed yet'}</strong>
+          <strong>{l.required ? 'No licence on this computer' : 'Not needed yet'}</strong>
           <small>
             {l.required
               ? `One month free, then ${PRICE} once for lifetime access.`

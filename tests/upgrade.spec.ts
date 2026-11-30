@@ -84,17 +84,23 @@ test('accounts signed in with the old version stay signed in after the update', 
     expect(await readSid(newApp, c.id)).toBe(before[c.id])
   }
 
-  // 3. Everything keeps working after the update: the licence gate is off until
-  //    checkout is live, so nobody who already uses the app is locked out.
-  expect(await newApp.evaluate(() => (globalThis as any).__switchboard.store.state.license.required)).toBe(false)
+  // 3. The licence is now required, but only to ADD accounts. Every account that
+  //    existed before the update is still listed, still signed in (checked above)
+  //    and still opens, so updating never locks anyone out of a login.
+  expect(await newApp.evaluate(() => (globalThis as any).__switchboard.store.state.license.required)).toBe(true)
   expect(await newApp.evaluate(() => (globalThis as any).__switchboard.license.isActive())).toBe(false)
+  for (const c of created) {
+    await newApp.evaluate((_e, id) => (globalThis as any).__switchboard.activate(id), c.id)
+    expect(await readSid(newApp, c.id)).toBe(before[c.id])
+  }
 
-  // 4. And the new platforms are available alongside them.
-  const dc = await newApp.evaluate(() => (globalThis as any).__switchboard.addAccount('discord', 'Octo Discord'))
-  await waitReady(newApp, dc.id)
-  const after = await newApp.evaluate(() => (globalThis as any).__switchboard.store.accounts.length)
-  expect(after).toBe(created.length + 1)
-  console.log(`upgrade kept ${created.length}/${created.length} sessions; Discord added, no licence needed yet`)
+  // 4. Adding a NEW account without a key is refused, and nothing else changes.
+  const refused = await newApp
+    .evaluate(() => (globalThis as any).__switchboard.addAccount('discord', 'Octo Discord'))
+    .then(() => 'added', (e: Error) => e.message)
+  expect(refused).toContain('NEEDS_LICENSE')
+  expect(await newApp.evaluate(() => (globalThis as any).__switchboard.store.accounts.length)).toBe(created.length)
+  console.log(`upgrade kept ${created.length}/${created.length} sessions and all of them still open; new accounts need a key`)
   await quit(newApp)
   await fixtures.close()
 })

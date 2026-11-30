@@ -1,7 +1,7 @@
 {
   "name": "switchboard",
   "productName": "Switchboard",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "One clean workspace for WhatsApp, Telegram, Discord, Instagram, Slack and more, with multiple accounts each.",
   "main": "./out/main/index.js",
   "author": "Octo Media Group",

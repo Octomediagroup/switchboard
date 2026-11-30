@@ -171,7 +171,7 @@ test('without a licence the app asks for one before any account is added', async
   for (const [key, message] of [
     ['not a key!', 'doesn’t look like a licence key'],
     ['WRONG-KEY-123456', 'couldn’t find that key'],
-    [TEST_KEYS.full, 'maximum number of Macs'],
+    [TEST_KEYS.full, 'already in use on 3 computers'],
     [TEST_KEYS.refunded, 'isn’t active']
   ]) {
     await ui.fill('#license-key', key)
@@ -544,7 +544,7 @@ test('offline licence checks never lock anyone out', async () => {
   await expect(ui.locator('[data-testid="plan-chip"]')).toHaveCount(0)
 })
 
-test('removing the licence frees this Mac and keeps every account', async () => {
+test('removing the licence frees this computer and keeps every account', async () => {
   const before = await app.evaluate(() => (globalThis as Record<string, any>).__switchboard.store.accounts.length)
   await app.evaluate(() => (globalThis as Record<string, any>).__switchboard.license.remove())
   await expect(ui.locator('[data-testid="plan-chip"]')).toContainText('1 month free')

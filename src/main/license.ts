@@ -79,7 +79,7 @@ export class LicenseManager {
       case 422:
         return {
           ok: false,
-          error: 'This key is already in use on the maximum number of Macs. Remove it from another Mac (Settings → Licence → Remove) and try again.'
+          error: 'This key is already in use on 3 computers. Remove it from one of them (Settings → Licence → Remove) and try again.'
         }
       case 403:
         return { ok: false, error: 'This key isn’t active (it may have been refunded). Contact support if that’s unexpected.' }
@@ -88,7 +88,7 @@ export class LicenseManager {
     }
   }
 
-  /** Frees this Mac's activation so the key can be used elsewhere. */
+  /** Frees this computer's activation so the key can be used elsewhere. */
   async remove(): Promise<void> {
     const l = this.store.license
     if (!l) return
