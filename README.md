@@ -1,6 +1,17 @@
 # Switchboard
 
-One clean macOS window for all your messaging, social, creator and work accounts, with as many
+**Every account signed in, side by side.** Run many WhatsApp, Telegram, Discord, Instagram and Slack
+accounts at once on macOS, Windows and Linux. Free for 30 days, then $20 once.
+
+**Download and docs: [multiaccount.space](https://multiaccount.space)**
+
+[Download](https://multiaccount.space/download) · [Setup guide](https://multiaccount.space/guide) · [All-in-one messengers compared](https://multiaccount.space/all-in-one-messenger-app) · [Support](https://multiaccount.space/support)
+
+Made by [Octo Media](https://octomedia.agency).
+
+## About
+
+One clean window for all your messaging, social, creator and work accounts, with as many
 accounts per service as you need. Each account runs in its own fully isolated, persistent browser
 session, signs in on the platform's own official page, and stays signed in between launches.
 
